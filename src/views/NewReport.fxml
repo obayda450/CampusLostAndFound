@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="views.NewReportController">
+   <children>
+      <VBox layoutX="54.0" layoutY="76.0" prefHeight="271.0" prefWidth="483.0" AnchorPane.bottomAnchor="93.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="103.0" AnchorPane.topAnchor="36.0">
+         <children>
+            <TextField fx:id="locationField" maxWidth="400.0" promptText="location" />
+            <TextField fx:id="itemNameField" maxWidth="400.0" promptText="Enter Item Name" />
+            <DatePicker fx:id="datePicker" />
+            <TextArea fx:id="contactArea" maxWidth="400.0" prefHeight="200.0" prefWidth="200.0" promptText="Discraption" />
+         </children>
+      </VBox>
+      <Button layoutX="142.0" layoutY="337.0" mnemonicParsing="false" onAction="#handleSubmitReport" prefWidth="200.0" text="SubmitReport" />
+      <Label layoutX="206.0" layoutY="13.0" prefHeight="17.0" prefWidth="246.0" text="Create A New Report" />
+      <ImageView fitHeight="337.0" fitWidth="290.0" layoutX="135.0" layoutY="39.0" opacity="0.08" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@Images/شعار.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>

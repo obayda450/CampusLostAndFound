@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="views.DashboardController">
    <top>
       <HBox prefHeight="80.0" prefWidth="200.0" spacing="20.0" style="-fx-background-color: white; -fx-border-color: #0f223d; -fx-border-width: 0 0 3 0;" BorderPane.alignment="CENTER_LEFT">
          <children>
@@ -56,7 +56,7 @@
                   <Font name="Century Gothic" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="btnNewReport" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: transparent;" text="New Report" textFill="#0f223d">
+            <Button fx:id="btnNewReport" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNewReportAction" prefHeight="50.0" style="-fx-background-color: transparent;" text="New Report" textFill="#0f223d">
                <font>
                   <Font name="Century Gothic" size="14.0" />
                </font>
