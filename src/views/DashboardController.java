@@ -1,4 +1,3 @@
-
 package views;
 
 import java.net.URL;
@@ -12,29 +11,40 @@ import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 
 public class DashboardController implements Initializable {
-@FXML
-private VBox vboxItemsContainer; // هذا هو المكان الذي حدده زميلك سابقاً
+    @FXML
+    private VBox vboxItemsContainer; 
 
-@FXML
-private void handleNewReportAction(ActionEvent event) {
-    try {
-        // تحميل صفحتك الجديدة التي أنشأتها قبل قليل
-        Parent fxml = FXMLLoader.load(getClass().getResource("/views/NewReport.fxml"));
-        
-        // مسح العناصر القديمة (مثل Recent Items) وإضافة صفحة البلاغ الجديد
-        vboxItemsContainer.getChildren().removeAll();
-        vboxItemsContainer.getChildren().setAll(fxml);
-        
-    } catch (IOException ex) {
-        // في حال حدث خطأ، سيطبع السبب هنا
-        ex.printStackTrace();
+    @FXML
+    private void handleNewReportAction(ActionEvent event) {
+        try {
+            Parent fxml = FXMLLoader.load(getClass().getResource("/views/NewReport.fxml"));
+            vboxItemsContainer.getChildren().removeAll();
+            vboxItemsContainer.getChildren().setAll(fxml);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
     }
-}
-@FXML
 
+    // --- اضف الكود الجديد هنا ---
+    @FXML
+    private void handleMyReportsAction(ActionEvent event) {
+        try {
+            // تحميل صفحة التقارير التي صممتها في السين بلدر
+            Parent fxml = FXMLLoader.load(getClass().getResource("/views/MyReports.fxml"));
+            
+            // تنظيف الحاوية ووضع الصفحة الجديدة
+            vboxItemsContainer.getChildren().setAll(fxml);
+            
+            System.out.println("تم تحميل صفحة My Reports بنجاح");
+        } catch (IOException ex) {
+            System.out.println("خطأ: تأكد من اسم الملف MyReports.fxml ومكانه في مجلد views");
+            ex.printStackTrace();
+        }
+    }
+    // -------------------------
 
+    @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
-    
 }

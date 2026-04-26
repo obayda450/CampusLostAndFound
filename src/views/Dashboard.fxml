@@ -61,7 +61,7 @@
                   <Font name="Century Gothic" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="btnMyReports" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: transparent;" text="My Reports" textFill="#0f223d">
+            <Button fx:id="btnMyReports" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMyReportsAction" prefHeight="50.0" style="-fx-background-color: transparent;" text="My Reports" textFill="#0f223d">
                <font>
                   <Font name="Century Gothic" size="14.0" />
                </font>
