@@ -47,13 +47,13 @@
             <VBox prefHeight="264.0" prefWidth="506.0" spacing="10.0" GridPane.rowIndex="1">
                <children>
                   <Label text="ITEM CATEGORY" />
-                  <TextField maxWidth="1.7976931348623157E308" promptText="Item Category (e.g., Electronics)" VBox.vgrow="ALWAYS" />
+                  <TextField fx:id="itemCategory" maxWidth="1.7976931348623157E308" promptText="Item Category (e.g., Electronics)" VBox.vgrow="ALWAYS" />
                   <Label text="ITEM NAME " />
-                  <TextField maxWidth="1.7976931348623157E308" promptText="Item Name / Model" VBox.vgrow="ALWAYS" />
+                  <TextField fx:id="itemNameField" maxWidth="1.7976931348623157E308" promptText="Item Name / Model" VBox.vgrow="ALWAYS" />
                   <Label text="LOCATION FOUND" />
-                  <TextField maxWidth="1.7976931348623157E308" promptText="ENTER LOCATION (e.g.,Musalla)" VBox.vgrow="ALWAYS" />
+                  <TextField fx:id="locationField" maxWidth="1.7976931348623157E308" promptText="ENTER LOCATION (e.g.,Musalla)" VBox.vgrow="ALWAYS" />
                   <Label text="FULL DESCRIPTION" />
-                  <TextArea prefHeight="200.0" prefWidth="200.0" />
+                  <TextArea fx:id="contactArea" prefHeight="200.0" prefWidth="200.0" />
                </children>
             </VBox>
             <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" styleClass="upload-box" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
@@ -71,13 +71,13 @@
                         <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="DATE" />
-                              <DatePicker maxWidth="2000.0" prefHeight="73.0" prefWidth="144.0" VBox.vgrow="ALWAYS" />
+                              <DatePicker fx:id="datePicker" maxWidth="2000.0" prefHeight="73.0" prefWidth="144.0" VBox.vgrow="ALWAYS" />
                            </children>
                         </VBox>
                         <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="TIME" />
-                              <TextField maxWidth="5000.0" prefHeight="73.0" prefWidth="144.0" promptText="INTER TIME" VBox.vgrow="ALWAYS" />
+                              <TextField fx:id="itemTime" maxWidth="5000.0" prefHeight="73.0" prefWidth="144.0" promptText="INTER TIME" VBox.vgrow="ALWAYS" />
                            </children>
                         </VBox>
                      </children>
@@ -92,7 +92,7 @@
             </VBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="2">
                <children>
-                  <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSubmitReport" prefWidth="200.0" text="SubmitReport" />
+                  <Button fx:id="handleSubmitReport" alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSubmitReport" prefWidth="200.0" text="SubmitReport" />
                </children>
             </HBox>
          </children>
