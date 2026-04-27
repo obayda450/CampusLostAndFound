@@ -3,6 +3,7 @@ package views;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,22 +19,14 @@ import javafx.stage.Stage;
 
 public class LoginController implements Initializable {
 
-    @FXML
-    private Label lblUsername;
-    @FXML
-    private TextField tfUsername;
-    @FXML
-    private Label lblPassword;
-    @FXML
-    private PasswordField tfPassword;
-    @FXML
-    private Label lblLogin;
-    @FXML
-    private Button btnLogin;
+    @FXML private TextField tfUsername;
+    @FXML private PasswordField tfPassword;
+    @FXML private Button btnLogin;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // أي كود تريد تشغيله عند فتح الصفحة
+        // حل مشكلة المؤشر: نسحب التركيز من التكست فيلد ونضعه على الزر عند الفتح
+        Platform.runLater(() -> btnLogin.requestFocus());
     }    
     
     @FXML
@@ -41,28 +34,34 @@ public class LoginController implements Initializable {
         String username = tfUsername.getText();
         String password = tfPassword.getText();
         
-        // شرط بسيط: لو اسم المستخدم admin وكلمة المرور 123
         if (username.equals("admin") && password.equals("123")) {
-            try {
-                // 1. تحميل صفحة الداشبورد
-                Parent dashboardView = FXMLLoader.load(getClass().getResource("/views/Dashboard.fxml"));
-                Scene dashboardScene = new Scene(dashboardView);
-
-                // 2. الحصول على النافذة الحالية (Stage)
-                Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                
-                // 3. تبديل المشهد وتوسيط النافذة
-                window.setScene(dashboardScene);
-                window.centerOnScreen();
-                window.show();
-                
-            } catch (IOException ex) {
-                System.out.println("خطأ: لم نجد ملف Dashboard.fxml!");
-                ex.printStackTrace();
-            }
+            navigateTo(event, "/views/Dashboard.fxml");
         } else {
-            // هنا تقدر تغير لون الليبل أو تظهر رسالة خطأ للمستخدم
             System.out.println("البيانات خاطئة، حاول مرة أخرى.");
+        }
+    }
+
+    @FXML
+    private void handleGoToSignUp(ActionEvent event) {
+        // ننتقل لصفحة الساين اب عند الضغط على الرابط
+        navigateTo(event, "/views/SignUp.fxml");
+    }
+
+    // ميثود مساعدة لتغيير الصفحات بسهولة
+    private void navigateTo(ActionEvent event, String path) {
+        try {
+            Parent view = FXMLLoader.load(getClass().getResource(path));
+            Scene scene = new Scene(view);
+            Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            boolean isMaximized = window.isMaximized();
+            window.setScene(scene);
+            window.centerOnScreen();
+            window.setMaximized(isMaximized);
+
+            window.show();
+        } catch (IOException ex) {
+            System.out.println("خطأ في تحميل الصفحة: " + path);
+            ex.printStackTrace();
         }
     }
 }
