@@ -1,4 +1,4 @@
-package views;
+package controllers;
 
 import java.io.File;
 import java.net.URL;
