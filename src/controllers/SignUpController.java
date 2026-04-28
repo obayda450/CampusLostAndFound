@@ -4,16 +4,22 @@
  */
 package controllers;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import models.User;
 
 /**
@@ -60,6 +66,9 @@ public class SignUpController implements Initializable {
             User newUser = new User(name, password, phoneNumber);
             
             showAlert("Account created successfully for: " + name, Alert.AlertType.INFORMATION);
+            
+            User.usersList.add(newUser);
+            
         } catch(Exception e){
             showAlert(e.getMessage(), Alert.AlertType.ERROR);
         }
@@ -72,6 +81,19 @@ public class SignUpController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+    
+    private void switchToLogin(ActionEvent e){
+        try{    
+            Parent root = FXMLLoader.load(getClass().getResource("/views/Login.FXML"));
+
+            Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+            
+        } catch(IOException ex){
+            showAlert("Error loading Login page: " + ex.getMessage(), Alert.AlertType.ERROR);
+        }
     }
     
 }
