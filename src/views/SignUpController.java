@@ -40,18 +40,17 @@ public class SignUpController implements Initializable {
 
     @FXML
     private void handleSignUpAction(ActionEvent event) {
-        String phone = tfPhone.getText();
-        // Regex: يبدأ بـ 05 (10 أرقام) أو +966 (12 خانة)
-        String phoneRegex = "^(05\\d{8}|\\+966\\d{9})$";
+    String name = tfFullName.getText();
+    String phone = tfPhone.getText();
+    String password = pfPassword.getText();
 
-        if (phone.matches(phoneRegex)) {
-            System.out.println("تم التسجيل بنجاح!");
-            handleGoToLogin(event); // العودة للوج ان بعد النجاح
-        } else {
-            System.out.println("رقم الجوال غير صحيح (يجب أن يبدأ بـ 05 أو +966)");
-            tfPhone.setStyle("-fx-border-color: red; -fx-background-color: transparent; -fx-border-width: 0 0 2 0;");
-        }
+    if (storage.DatabaseHandler.addUser(name, phone, password)) {
+        System.out.println("User registered successfully!");
+        handleGoToLogin(event); 
+    } else {
+        System.out.println("Registration failed.");
     }
+}
 
     @FXML
     private void handleGoToLogin(ActionEvent event) {

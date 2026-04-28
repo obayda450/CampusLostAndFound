@@ -31,15 +31,17 @@ public class LoginController implements Initializable {
     
     @FXML
     public void btnLoginListener(ActionEvent event) {
-        String username = tfUsername.getText();
-        String password = tfPassword.getText();
-        
-        if (username.equals("admin") && password.equals("123")) {
-            navigateTo(event, "/views/Dashboard.fxml");
-        } else {
-            System.out.println("البيانات خاطئة، حاول مرة أخرى.");
-        }
+    String username = tfUsername.getText();
+    String password = tfPassword.getText();
+    
+    // Using the database instead of "admin/123"
+    if (storage.DatabaseHandler.validateLogin(username, password)) {
+        navigateTo(event, "/views/Dashboard.fxml");
+    } else {
+        System.out.println("Invalid credentials. Please sign up or check your password.");
+        // Optional: show an alert to the user here
     }
+}
 
     @FXML
     private void handleGoToSignUp(ActionEvent event) {

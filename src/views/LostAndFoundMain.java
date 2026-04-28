@@ -34,6 +34,7 @@ Scene scene = new Scene(root);
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        storage.DatabaseHandler.setupDatabase();
         
         launch(args);
     }
