@@ -74,6 +74,7 @@ public class SignUpController implements Initializable {
         }
     }
 
+
     @FXML
     private void showAlert(String message, Alert.AlertType type){
         Alert alert = new Alert(type);
