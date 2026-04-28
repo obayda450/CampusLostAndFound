@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" focusTraversable="true" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #002855;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="views.SignUpController">
+<AnchorPane id="AnchorPane" focusTraversable="true" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #002855;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="SignUpController">
    <children>
       <StackPane layoutX="164.0" layoutY="11.0" prefHeight="368.0" prefWidth="277.0" style="fx-background-color: #002855;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -49,12 +49,12 @@
                         <Insets left="20.0" right="20.0" />
                      </VBox.margin>
                   </TextField>
-                  <Button fx:id="btnSignUp" alignment="CENTER" mnemonicParsing="false" onAction="#handleSignUpAction" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #002855; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold;" text="SIGN UP" VBox.vgrow="ALWAYS">
+                  <Button fx:id="btnSignUp" alignment="CENTER" mnemonicParsing="false" onAction="#handleSignUpAction" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #002855; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold;" text="Sign Up" VBox.vgrow="ALWAYS">
                      <font>
                         <Font size="18.0" />
                      </font>
                   </Button>
-                  <Hyperlink fx:id="linkLogin" alignment="CENTER" onAction="#handleGoToLogin" prefHeight="23.0" prefWidth="201.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 2 0; -fx-text-fill: #0056b3;" text="Already have an account? Login" VBox.vgrow="ALWAYS">
+                  <Hyperlink fx:id="linkLogin" alignment="CENTER" onAction="#switchToLogin" prefHeight="23.0" prefWidth="201.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 2 0; -fx-text-fill: #0056b3;" text="Already have an account? Login" VBox.vgrow="ALWAYS">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font></Hyperlink>

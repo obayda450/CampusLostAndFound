@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
-package controllers;
 
 import java.io.IOException;
 import java.net.URL;
@@ -65,9 +64,10 @@ public class SignUpController implements Initializable {
             
             User newUser = new User(name, password, phoneNumber);
             
-            showAlert("Account created successfully for: " + name, Alert.AlertType.INFORMATION);
-            
             User.usersList.add(newUser);
+            showAlert("Account created, please log in.", Alert.AlertType.INFORMATION);
+            
+            switchToLogin(event);
             
         } catch(Exception e){
             showAlert(e.getMessage(), Alert.AlertType.ERROR);
@@ -83,16 +83,16 @@ public class SignUpController implements Initializable {
         alert.showAndWait();
     }
     
-    private void switchToLogin(ActionEvent e){
-        try{    
-            Parent root = FXMLLoader.load(getClass().getResource("/views/Login.FXML"));
-
-            Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+    @FXML
+    public void switchToLogin(ActionEvent e){
+        try{
+            Parent root = FXMLLoader.load(getClass().getResource("/views/Login.fxml"));
+            
+            Stage stage = (Stage)((Node) e.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
-            
-        } catch(IOException ex){
-            showAlert("Error loading Login page: " + ex.getMessage(), Alert.AlertType.ERROR);
+        }catch(IOException ex){
+            showAlert("Error loading login page: " + ex.getMessage(), Alert.AlertType.ERROR);
         }
     }
     
