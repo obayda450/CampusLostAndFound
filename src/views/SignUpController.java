@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+package views;
 
 import java.io.IOException;
 import java.net.URL;
@@ -91,6 +88,7 @@ public class SignUpController implements Initializable {
             
             Stage stage = (Stage)((Node) e.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.centerOnScreen();
             stage.show();
         }catch(IOException ex){
             showAlert("Error loading login page: " + ex.getMessage(), Alert.AlertType.ERROR);

@@ -6,6 +6,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -21,7 +22,7 @@
                   <Image url="@Images/AmanahLogo.png" />
                </image>
             </ImageView>
-            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Region prefHeight="105.0" prefWidth="532.0" HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="219.0">
                <children>
                   <ImageView fitHeight="40.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
@@ -51,23 +52,23 @@
             <Insets bottom="20.0" top="20.0" />
          </padding>
          <children>
-            <Button fx:id="btnHome" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: transparent;" text="Home" textFill="#0f223d">
+            <Button fx:id="btnHome" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleHome" prefHeight="50.0" style="-fx-background-color: transparent;" text="Home" textFill="#0f223d">
                <font>
                   <Font name="Century Gothic" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="btnNewReport" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNewReportAction" prefHeight="50.0" style="-fx-background-color: transparent;" text="New Report" textFill="#0f223d">
+            <Button fx:id="btnNewReport" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNewReport" prefHeight="50.0" style="-fx-background-color: transparent;" text="New Report" textFill="#0f223d">
                <font>
                   <Font name="Century Gothic" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="btnMyReports" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMyReportsAction" prefHeight="50.0" style="-fx-background-color: transparent;" text="My Reports" textFill="#0f223d">
+            <Button fx:id="btnMyReports" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMyReports" prefHeight="50.0" style="-fx-background-color: transparent;" text="My Reports" textFill="#0f223d">
                <font>
                   <Font name="Century Gothic" size="14.0" />
                </font>
             </Button>
-            <Region prefHeight="256.0" prefWidth="197.0" />
-            <Button fx:id="btnSignOut" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" prefHeight="50.0" style="-fx-background-color: transparent;" text="Sign Out" textFill="#0f223d">
+            <Region prefHeight="256.0" prefWidth="197.0" VBox.vgrow="ALWAYS" />
+            <Button fx:id="btnSignOut" alignment="BASELINE_CENTER" graphicTextGap="15.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" prefHeight="50.0" style="-fx-background-color: transparent;" text="Sign Out" textFill="#0f223d">
                <font>
                   <Font name="Century Gothic" size="14.0" />
                </font>
@@ -78,25 +79,7 @@
    <center>
       <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #ffffff;" BorderPane.alignment="CENTER">
          <content>
-            <VBox fx:id="vboxItemsContainer" alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="15.0">
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-   <children>
-      <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0">
-         <children>
-            <Label text="Recent Found Items" textFill="#0f223d">
-               <font>
-                  <Font name="Century Gothic Bold" size="20.0" />
-               </font>
-            </Label>
-         </children>
-      </HBox>
-      
-      <fx:include maxWidth="1.7976931348623157E308" source="ItemCard.fxml" />
-      
-   </children>
-</VBox>
+            <AnchorPane fx:id="MainContentView" prefHeight="186.0" prefWidth="798.0" />
          </content>
       </ScrollPane>
    </center>

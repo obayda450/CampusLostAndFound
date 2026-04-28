@@ -17,7 +17,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import models.User;
 import models.UserSession;
@@ -38,7 +38,9 @@ public class DashboardController implements Initializable {
     @FXML
     private Button btnMyReports;
     @FXML
-    private VBox vboxItemsContainer;
+    private Button btnSignOut;
+    @FXML
+    private AnchorPane MainContentView;
 
     /**
      * Initializes the controller class.
@@ -50,6 +52,8 @@ public class DashboardController implements Initializable {
         if(current != null){
             lblUsername.setText(current.getName());
         }
+        
+        loadView("/views/FoundItems.fxml");
     }
     
     @FXML
@@ -61,6 +65,7 @@ public class DashboardController implements Initializable {
             Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("Amanah - Login");
+            stage.centerOnScreen();
             stage.show();
             
             showAlert("Logged out successfully.", Alert.AlertType.INFORMATION);
@@ -68,13 +73,37 @@ public class DashboardController implements Initializable {
             showAlert("Error during logout: " + ex.getMessage(), Alert.AlertType.ERROR);
         }
     }
+    
+    private void loadView(String fxmlPath){
+        try{    
+            Node node = FXMLLoader.load(getClass().getResource(fxmlPath));
 
+            MainContentView.getChildren().setAll(node);
+            
+            //to let the view expand to the anchorpane size
+            AnchorPane.setTopAnchor(node, 0.0);
+            AnchorPane.setBottomAnchor(node, 0.0);
+            AnchorPane.setLeftAnchor(node, 0.0);
+            AnchorPane.setRightAnchor(node, 0.0);
+            
+        } catch(IOException e){
+            showAlert("Error loading view: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+    
     @FXML
-    private void handleNewReportAction(ActionEvent event) {
+    private void handleHome(ActionEvent event){
+        loadView("/views/FoundItems.fxml");
+    }
+    
+    @FXML
+    private void handleNewReport(ActionEvent event) {
+        loadView("/views/NewReport.fxml");
     }
 
     @FXML
-    private void handleMyReportsAction(ActionEvent event) {
+    private void handleMyReports(ActionEvent event) {
+        loadView("/views/MyReports.fxml");
     }
     
     
@@ -86,5 +115,6 @@ public class DashboardController implements Initializable {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
     
 }

@@ -23,7 +23,7 @@ Scene scene = new Scene(root);
 
         stage.setScene(scene);
         // 2. السطر السحري: يجعل البرنامج يفتح مكبراً من أول لحظة
-        stage.setMaximized(true); 
+        //stage.setMaximized(true); 
         
         // 3. وضع عنوان للنافذة (اختياري)
         stage.setTitle("Amanah System");
@@ -34,7 +34,7 @@ Scene scene = new Scene(root);
      */
     public static void main(String[] args) {
         // TODO code application logic here
-        storage.DatabaseHandler.setupDatabase();
+        //storage.DatabaseHandler.setupDatabase();
         
         launch(args);
     }
