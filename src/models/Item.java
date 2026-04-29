@@ -4,19 +4,18 @@ package models;
 
 public class Item {
     private int id;
-    private String category;
     private String name;
     private String location;
     private String description;
     private String date;
     private String time;
     private String imagePath;
-    private int userPhoneNumber;
+    private String userPhoneNumber;
     private String status;
+    public static java.util.ArrayList<Item> itemList = new java.util.ArrayList<>();
 
-    public Item(int id, String category, String name, String location, String description, String date, String time, String imagePath, int userPhoneNumber, String status) {
+    public Item(int id, String name, String location, String description, String date, String time, String imagePath, int userPhoneNumber, String status) {
         this.id = id;
-        this.category = category;
         this.name = name;
         this.location = location;
         this.description = description;
@@ -29,10 +28,6 @@ public class Item {
 
     public int getId() {
         return id;
-    }
-
-    public String getCategory() {
-        return category;
     }
 
     public String getName() {
@@ -69,10 +64,6 @@ public class Item {
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
     }
 
     public void setName(String name) {

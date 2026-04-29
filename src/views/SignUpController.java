@@ -59,9 +59,11 @@ public class SignUpController implements Initializable {
             if(!phoneNumber.matches("05\\d{8}"))
                 throw new Exception("Phone number must start with 05 and be 10 digits.");
             
-            User newUser = new User(name, password, phoneNumber);
+            int newUserId = User.usersList.size() + 1;
             
+            User newUser = new User(newUserId, name, password, phoneNumber);
             User.usersList.add(newUser);
+            
             showAlert("Account created, please log in.", Alert.AlertType.INFORMATION);
             
             switchToLogin(event);
