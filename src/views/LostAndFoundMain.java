@@ -18,14 +18,11 @@ public class LostAndFoundMain extends Application{
     
     @Override
     public void start(Stage stage) throws Exception{
-Parent root = FXMLLoader.load(getClass().getResource("Dashboard.fxml"));
-Scene scene = new Scene(root);
+        Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
+        Scene scene = new Scene(root);
 
         stage.setScene(scene);
-        // 2. السطر السحري: يجعل البرنامج يفتح مكبراً من أول لحظة
-        //stage.setMaximized(true); 
-        
-        // 3. وضع عنوان للنافذة (اختياري)
+
         stage.setTitle("Amanah System");
         stage.show();
     }
