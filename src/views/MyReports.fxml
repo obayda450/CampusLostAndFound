@@ -12,13 +12,13 @@
 
 <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="views.MyReportsController">
    <children>
-      <ImageView fx:id="backgroundImage" fitHeight="639.0" fitWidth="541.0" layoutX="235.0" layoutY="206.0" opacity="0.1" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="112.0" AnchorPane.leftAnchor="235.0" AnchorPane.rightAnchor="304.0" AnchorPane.topAnchor="206.0">
+      <ImageView fx:id="backgroundImage" fitHeight="649.0" fitWidth="612.0" layoutX="183.0" layoutY="95.0" opacity="0.1" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@Images/شعار.png" />
          </image>
       </ImageView>
 
-      <VBox alignment="TOP_CENTER" layoutX="66.0" layoutY="75.0" prefHeight="832.0" prefWidth="922.0" spacing="30.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="66.0" AnchorPane.rightAnchor="92.0" AnchorPane.topAnchor="75.0">
+      <VBox alignment="CENTER" layoutX="76.0" layoutY="72.0" prefHeight="823.0" prefWidth="917.0" spacing="30.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             
             <Label text="MY SUBMITTED REPORTS" textFill="#002d56">
@@ -30,9 +30,9 @@
                </VBox.margin>
             </Label>
             
-            <TableView fx:id="reportsTable" minHeight="400.0" prefHeight="475.0" prefWidth="747.0" style="-fx-background-color: transparent; -fx-background-radius: 10; -fx-border-radius: 10; fx-selection-bar: #34495e;" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="reportsTable" minHeight="400.0" prefHeight="550.0" prefWidth="865.0" style="-fx-background-color: #002d56; -fx-background-radius: 10; -fx-border-radius: 10; fx-selection-bar: #34495e; -fx-border-color: #002d56;">
               <columns>
-                <TableColumn fx:id="colItemName" prefWidth="250.0" style="-fx-alignment: CENTER; fx-background-color: 003366;" text="ITEM NAME" />
+                <TableColumn fx:id="colItemName" prefWidth="250.0" style="-fx-alignment: CENTER; fx-background-color: #002d56;" text="ITEM NAME" />
                 <TableColumn fx:id="colCategory" prefWidth="180.0" style="-fx-alignment: CENTER;" text="CATEGORY" />
                   <TableColumn fx:id="colDate" prefWidth="150.0" style="-fx-alignment: CENTER;" text="DATE SUBMITTED" />
                   <TableColumn fx:id="colStatus" prefWidth="180.0" style="-fx-alignment: CENTER;" text="STATUS" />
