@@ -33,7 +33,7 @@
                         <TableView fx:id="reportsTable" minHeight="400.0" prefHeight="550.0" prefWidth="865.0" style="-fx-background-color: #002d56; -fx-background-radius: 10; -fx-border-radius: 10; fx-selection-bar: #34495e; -fx-border-color: #002d56;">
               <columns>
                 <TableColumn fx:id="colItemName" prefWidth="250.0" style="-fx-alignment: CENTER; fx-background-color: #002d56;" text="ITEM NAME" />
-                <TableColumn fx:id="colCategory" prefWidth="180.0" style="-fx-alignment: CENTER;" text="CATEGORY" />
+                <TableColumn fx:id="colLocation" prefWidth="180.0" style="-fx-alignment: CENTER;" text="LOCATION" />
                   <TableColumn fx:id="colDate" prefWidth="150.0" style="-fx-alignment: CENTER;" text="DATE SUBMITTED" />
                   <TableColumn fx:id="colStatus" prefWidth="180.0" style="-fx-alignment: CENTER;" text="STATUS" />
               </columns>

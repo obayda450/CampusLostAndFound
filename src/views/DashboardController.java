@@ -107,7 +107,6 @@ public class DashboardController implements Initializable {
     }
     
     
-    @FXML
     private void showAlert(String message, Alert.AlertType type){
         Alert alert = new Alert(type);
         alert.setTitle("Amanah Sign In System");

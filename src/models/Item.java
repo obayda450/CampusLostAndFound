@@ -1,6 +1,10 @@
 
 package models;
 
+import java.util.ArrayList;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 
 public class Item {
     private int id;
@@ -10,11 +14,11 @@ public class Item {
     private String date;
     private String time;
     private String imagePath;
-    private String userPhoneNumber;
     private String status;
-    public static java.util.ArrayList<Item> itemList = new java.util.ArrayList<>();
+    private int userId;
+    public static ObservableList<Item> itemList = FXCollections.observableArrayList();
 
-    public Item(int id, String name, String location, String description, String date, String time, String imagePath, int userPhoneNumber, String status) {
+    public Item(int id, String name, String location, String description, String date, String time, String imagePath, String status, int userId) {
         this.id = id;
         this.name = name;
         this.location = location;
@@ -22,82 +26,80 @@ public class Item {
         this.date = date;
         this.time = time;
         this.imagePath = imagePath;
-        this.userPhoneNumber = userPhoneNumber;
         this.status = status;
+        this.userId = userId;
     }
 
     public int getId() {
         return id;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public String getDate() {
-        return date;
-    }
-
-    public String getTime() {
-        return time;
-    }
-
-    public String getImagePath() {
-        return imagePath;
-    }
-
-    public int getUserPhoneNumber() {
-        return userPhoneNumber;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public void setName(String name) {
         this.name = name;
     }
 
+    public String getLocation() {
+        return location;
+    }
+
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     public void setDescription(String description) {
         this.description = description;
     }
 
+    public String getDate() {
+        return date;
+    }
+
     public void setDate(String date) {
         this.date = date;
+    }
+
+    public String getTime() {
+        return time;
     }
 
     public void setTime(String time) {
         this.time = time;
     }
 
+    public String getImagePath() {
+        return imagePath;
+    }
+
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
     }
 
-    public void setUserPhoneNumber(int userPhoneNumber) {
-        this.userPhoneNumber = userPhoneNumber;
+    public String getStatus() {
+        return status;
     }
 
     public void setStatus(String status) {
         this.status = status;
     }
 
-    
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
     
 }

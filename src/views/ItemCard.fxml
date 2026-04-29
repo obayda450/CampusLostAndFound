@@ -7,26 +7,32 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #ddd; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="views.ItemCardController">
+<HBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #ddd; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="views.ItemCardController">
    <children>
-      <ImageView fx:id="itemImage" fitHeight="103.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
-      <VBox prefHeight="57.0" prefWidth="319.0">
+      <ImageView fx:id="itemImage" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
+      <VBox prefHeight="57.0" prefWidth="319.0" spacing="5.0">
          <children>
             <Label fx:id="lblItemTitle" text="The title">
                <font>
-                  <Font name="System Bold" size="16.0" />
+                  <Font name="System Bold" size="23.0" />
                </font>
             </Label>
             <Label fx:id="lblLocation" text="Location">
                <font>
-                  <Font size="13.0" />
+                  <Font size="16.0" />
                </font>
             </Label>
-            <Label fx:id="lblDate" text="Date" />
+            <Label fx:id="lblDate" text="Date">
+               <font>
+                  <Font size="16.0" />
+               </font></Label>
          </children>
+         <padding>
+            <Insets left="5.0" />
+         </padding>
       </VBox>
    </children>
    <padding>
-      <Insets top="10.0" />
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
    </padding>
 </HBox>

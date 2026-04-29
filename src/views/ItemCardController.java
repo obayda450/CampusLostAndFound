@@ -9,6 +9,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import models.Item;
 
@@ -41,9 +42,9 @@ public class ItemCardController implements Initializable {
         lblLocation.setText(item.getLocation());
         lblDate.setText(item.getDate());
         
-        // إذا كان لديك مسار صورة، نقوم بتحميلها هنا
-        // Image image = new Image(getClass().getResourceAsStream(item.getImagePath()));
-        // imgItem.setImage(image);
+        if(item.getImagePath() != null && !item.getImagePath().isEmpty()){
+            itemImage.setImage(new Image(item.getImagePath()));
+        }
     }
     
 }

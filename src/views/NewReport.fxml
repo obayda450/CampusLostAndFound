@@ -126,7 +126,7 @@
                   <HBox alignment="CENTER" GridPane.columnSpan="2" GridPane.rowIndex="2">
 
                      <children>
-                        <Button fx:id="handleSubmitReport" maxWidth="200" onAction="#handleSubmitReport" text="Submit Report" />
+                        <Button fx:id="btnSubmitReport" maxWidth="200" onAction="#handleSubmitReport" text="Submit Report" />
                      </children>
                   </HBox>
 
