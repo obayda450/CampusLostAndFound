@@ -48,33 +48,19 @@ public class LoginController implements Initializable {
     }    
     
     @FXML
-    public void handleLogin(ActionEvent event) {
-        try{
-            String phoneNumber = tfUsername.getText();
-            String password = tfPassword.getText();
-            
-            if(phoneNumber.isEmpty() || password.isEmpty())
-                throw new Exception("Please enter both phone number and password.");
-            
-            User foundUser = null;
-            for(User u: User.usersList){
-                if(u.getPhoneNumber().equals(phoneNumber) && u.getPassword().equals(password)){
-                    foundUser = u;
-                    break;
-                }
-            }
-            
-            if(foundUser == null)
-                throw new Exception("Invalid phone number or password. Please try again.");
-            
-            UserSession.getInstance().login(foundUser);
-            
-            switchToDashboard(event);
-            
-        } catch(Exception ex){
-            showAlert(ex.getMessage(), Alert.AlertType.ERROR);
-        }
+public void handleLogin(ActionEvent event) {
+    String phoneNumber = tfUsername.getText();
+    String password = tfPassword.getText();
+
+    User foundUser = storage.DatabaseHandler.validateLogin(phoneNumber, password);
+
+    if(foundUser != null) {
+        models.UserSession.getInstance().login(foundUser);
+        switchToDashboard(event);
+    } else {
+        showAlert("Invalid credentials", Alert.AlertType.ERROR);
     }
+}
     
     @FXML
     private void switchToDashboard(ActionEvent e){

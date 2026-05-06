@@ -32,6 +32,7 @@ public class LostAndFoundMain extends Application{
     public static void main(String[] args) {
         // TODO code application logic here
         //storage.DatabaseHandler.setupDatabase();
+        storage.DatabaseHandler.setupDatabase();
         
         launch(args);
     }

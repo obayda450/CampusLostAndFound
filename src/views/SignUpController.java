@@ -47,32 +47,23 @@ public class SignUpController implements Initializable {
     }    
 
     @FXML
-    public void handleSignUp(ActionEvent event) {
-        try{
-            String name = tfFullName.getText();
-            String phoneNumber = tfPhone.getText();
-            String password = pfPassword.getText();
-            
-            if(name.isEmpty() | phoneNumber.isEmpty() | password.isEmpty())
-                throw new Exception("Please fill all the fileds.");
-            
-            if(!phoneNumber.matches("05\\d{8}"))
-                throw new Exception("Phone number must start with 05 and be 10 digits.");
-            
-            int newUserId = User.usersList.size() + 1;
-            
-            User newUser = new User(newUserId, name, password, phoneNumber);
-            User.usersList.add(newUser);
-            
-            showAlert("Account created, please log in.", Alert.AlertType.INFORMATION);
-            
-            switchToLogin(event);
-            
-        } catch(Exception e){
-            showAlert(e.getMessage(), Alert.AlertType.ERROR);
-        }
+public void handleSignUp(ActionEvent event) {
+    String name = tfFullName.getText();
+    String phone = tfPhone.getText();
+    String pass = pfPassword.getText();
+
+    if(name.isEmpty() || phone.isEmpty() || pass.isEmpty()) {
+        showAlert("All fields required", Alert.AlertType.ERROR);
+        return;
     }
 
+    if(storage.DatabaseHandler.addUser(name, phone, pass)) {
+        showAlert("Account Created!", Alert.AlertType.INFORMATION);
+        switchToLogin(event);
+    } else {
+        showAlert("Database Error!", Alert.AlertType.ERROR);
+    }
+}
 
     @FXML
     private void showAlert(String message, Alert.AlertType type){

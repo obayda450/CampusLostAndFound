@@ -35,26 +35,23 @@ public class FoundItemsController implements Initializable {
         loadRecentItems();
     }   
     
-    private void loadRecentItems(){
-        vboxItemsContainer.getChildren().clear();
-        
-        try{
-            Collections.reverse(Item.itemList);
-            for(Item item: Item.itemList){
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ItemCard.fxml"));
-                Node node = loader.load();
-                
-                ItemCardController controller = loader.getController();
-                controller.setData(item);
-                
-                vboxItemsContainer.getChildren().add(node);
-                
-                VBox.setVgrow(node, Priority.NEVER);
-            }
-        } catch(IOException e){
-            showAlert("Error loading item: " + e.getMessage(), Alert.AlertType.ERROR);
+    private void loadRecentItems() {
+    vboxItemsContainer.getChildren().clear();
+    // Fetch directly from DB instead of static list
+    java.util.List<Item> dbItems = storage.DatabaseHandler.getAllItems();
+    
+    try {
+        for(Item item : dbItems) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ItemCard.fxml"));
+            Node node = loader.load();
+            ItemCardController controller = loader.getController();
+            controller.setData(item);
+            vboxItemsContainer.getChildren().add(node);
         }
+    } catch(IOException e) {
+        e.printStackTrace();
     }
+}
     
     
     private void showAlert(String message, Alert.AlertType type){

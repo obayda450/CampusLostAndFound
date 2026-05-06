@@ -16,6 +16,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import models.Item;
 import models.UserSession;
+import java.util.List;
 
 /**
  * FXML Controller class
@@ -50,20 +51,22 @@ public class MyReportsController implements Initializable {
         loadUserReports();
     }    
     
-    private void loadUserReports(){
-        
-        int currentId = UserSession.getInstance().getCurrnetUser().getId();
-        
-        ObservableList<Item> myItems = FXCollections.observableArrayList();
-        
-        for(Item item: Item.itemList){
-            if(item.getUserId() == currentId){
-                myItems.add(item);
-            }
-        }
-        
-        reportsTable.setItems(myItems);
-    }
+    private void loadUserReports() {
+    // 1. Get the current logged-in user's ID
+    int currentId = models.UserSession.getInstance().getCurrnetUser().getId();
+    
+    // 2. Fetch only THEIR items from the database
+    List<Item> dbItems = storage.DatabaseHandler.getUserReports(currentId);
+    
+    // 3. Convert to ObservableList for the TableView
+    ObservableList<Item> myItems = FXCollections.observableArrayList(dbItems);
+    
+    // 4. Set the items to the table
+    reportsTable.setItems(myItems);
+    
+    // Refresh table view to be sure
+    reportsTable.refresh();
+}
     
     
     

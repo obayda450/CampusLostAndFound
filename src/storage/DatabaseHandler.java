@@ -1,24 +1,25 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package storage;
 
-
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+import models.Item;
+import models.User;
 
 public class DatabaseHandler {
-    // This creates the database file in your project folder
+    // The database file will be created in your project root folder
     private static final String URL = "jdbc:sqlite:amanah_data.db";
 
+    /**
+     * Establishes a connection to the SQLite database.
+     */
     public static Connection connect() {
         try {
-            // Using the String method to avoid "Package not found" errors
             Class.forName("org.sqlite.JDBC");
             return DriverManager.getConnection(URL);
         } catch (Exception e) {
@@ -27,13 +28,15 @@ public class DatabaseHandler {
         }
     }
 
+    /**
+     * Creates the necessary tables if they do not exist.
+     * This should be called in your Main class's main method.
+     */
     public static void setupDatabase() {
-        // SQL for our three tables
         String userTable = "CREATE TABLE IF NOT EXISTS users ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "name TEXT,"
                 + "password TEXT,"
-                + "email TEXT,"
                 + "phone TEXT"
                 + ");";
 
@@ -41,54 +44,136 @@ public class DatabaseHandler {
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "name TEXT NOT NULL,"
                 + "location TEXT,"
+                + "description TEXT,"
                 + "date TEXT,"
-                + "imagePath TEXT"
-                + ");";
-
-        String reportTable = "CREATE TABLE IF NOT EXISTS reports ("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + "itemName TEXT,"
-                + "category TEXT,"
-                + "date TEXT,"
-                + "status TEXT"
+                + "time TEXT,"
+                + "imagePath TEXT,"
+                + "status TEXT,"
+                + "userId INTEGER"
                 + ");";
 
         try (Connection conn = connect(); Statement stmt = conn.createStatement()) {
             if (conn != null) {
                 stmt.execute(userTable);
                 stmt.execute(itemTable);
-                stmt.execute(reportTable);
                 System.out.println("Amanah Database initialized successfully!");
             }
         } catch (SQLException e) {
             System.out.println("Setup Error: " + e.getMessage());
         }
     }
-    
+
+    // --- USER METHODS ---
+
     public static boolean addUser(String name, String phone, String password) {
-    String sql = "INSERT INTO users(name, phone, password) VALUES(?,?,?)";
+        String sql = "INSERT INTO users(name, phone, password) VALUES(?,?,?)";
+        try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            pstmt.setString(2, phone);
+            pstmt.setString(3, password);
+            pstmt.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            System.out.println("Signup Error: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static User validateLogin(String phone, String password) {
+        String sql = "SELECT * FROM users WHERE phone = ? AND password = ?";
+        try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, phone);
+            pstmt.setString(2, password);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                // Returns a User object to be stored in UserSession
+                return new User(
+                    rs.getInt("id"), 
+                    rs.getString("name"), 
+                    rs.getString("password"), 
+                    rs.getString("phone")
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println("Login Error: " + e.getMessage());
+        }
+        return null;
+    }
+
+    // --- ITEM / REPORT METHODS ---
+
+    public static boolean insertItem(Item item) {
+    String sql = "INSERT INTO items(name, location, description, date, time, imagePath, status, userId) VALUES(?,?,?,?,?,?,?,?)";
     try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-        pstmt.setString(1, name);
-        pstmt.setString(2, phone);
-        pstmt.setString(3, password);
+        pstmt.setString(1, item.getName());
+        pstmt.setString(2, item.getLocation());
+        pstmt.setString(3, item.getDescription());
+        pstmt.setString(4, item.getDate());
+        pstmt.setString(5, item.getTime());
+        
+        // FIX: Ensure imagePath is not null for the database
+        pstmt.setString(6, (item.getImagePath() == null) ? "" : item.getImagePath());
+        
+        pstmt.setString(7, item.getStatus());
+        pstmt.setInt(8, item.getUserId());
+        
         pstmt.executeUpdate();
         return true;
     } catch (SQLException e) {
-        System.out.println("Signup Error: " + e.getMessage());
+        // This will print the SPECIFIC error in your NetBeans Output window
+        System.out.println("Detailed Database Error: " + e.getMessage());
+        e.printStackTrace(); 
         return false;
     }
 }
 
-    public static boolean validateLogin(String username, String password) {
-    String sql = "SELECT * FROM users WHERE name = ? AND password = ?";
-    try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-        pstmt.setString(1, username);
-        pstmt.setString(2, password);
-        ResultSet rs = pstmt.executeQuery();
-        return rs.next(); // Returns true if a match is found
-    } catch (SQLException e) {
-        System.out.println("Login Error: " + e.getMessage());
-        return false;
+    public static List<Item> getAllItems() {
+        List<Item> list = new ArrayList<>();
+        String sql = "SELECT * FROM items ORDER BY id DESC";
+        try (Connection conn = connect(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                list.add(new Item(
+                    rs.getInt("id"), 
+                    rs.getString("name"), 
+                    rs.getString("location"), 
+                    rs.getString("description"), 
+                    rs.getString("date"), 
+                    rs.getString("time"), 
+                    rs.getString("imagePath"), 
+                    rs.getString("status"), 
+                    rs.getInt("userId")
+                ));
+            }
+        } catch (SQLException e) {
+            System.out.println("Fetch Items Error: " + e.getMessage());
+        }
+        return list;
     }
+    
+    public static List<Item> getUserReports(int userId) {
+    List<Item> list = new ArrayList<>();
+    String sql = "SELECT * FROM items WHERE userId = ? ORDER BY id DESC";
+    
+    try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, userId);
+        ResultSet rs = pstmt.executeQuery();
+        
+        while (rs.next()) {
+            list.add(new Item(
+                rs.getInt("id"), 
+                rs.getString("name"), 
+                rs.getString("location"), 
+                rs.getString("description"), 
+                rs.getString("date"), 
+                rs.getString("time"), 
+                rs.getString("imagePath"), 
+                rs.getString("status"), 
+                rs.getInt("userId")
+            ));
+        }
+    } catch (SQLException e) {
+        System.out.println("Fetch User Reports Error: " + e.getMessage());
+    }
+    return list;
 }
 }

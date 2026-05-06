@@ -88,32 +88,37 @@ public class NewReportController implements Initializable {
         
     }
 
+    
     @FXML
-    private void handleSubmitReport(ActionEvent event) {
-        try{
-            String name = itemNameField.getText();
-            String location = locationField.getText();
-            String description = contactArea.getText();
-            String date = (datePicker.getValue() != null)? datePicker.getValue().toString() : "";
-            String time = itemTime.getText();
-            
-            if(name.isEmpty() || location.isEmpty()){
-                throw new Exception("Please fill in name and location.");
-            }
-            
-            int currentUserId = UserSession.getInstance().getCurrnetUser().getId();
-            
-            int newID = Item.itemList.size() + 1;
-            Item newItem = new Item(newID, name, location, description, date, time, selectedImagePath, "Found", currentUserId);
-            
-            Item.itemList.add(newItem);
-            
-            showAlert("Success! Your report has been created.", Alert.AlertType.INFORMATION);
-            clearFields();
-        } catch(Exception e){
-            showAlert("Error: " + e.getMessage(), Alert.AlertType.ERROR);
-        }
+private void handleSubmitReport(ActionEvent event) {
+    // 1. Get values from fields
+    String name = itemNameField.getText();
+    String loc = locationField.getText();
+    String desc = contactArea.getText();
+    String date = (datePicker.getValue() != null) ? datePicker.getValue().toString() : "";
+    String time = itemTime.getText();
+
+    // 2. Simple Validation
+    if (name.isEmpty() || loc.isEmpty()) {
+        showAlert("Please enter at least the Item Name and Location.", Alert.AlertType.WARNING);
+        return;
     }
+
+    // 3. Create Item and Save
+    try {
+        int userId = models.UserSession.getInstance().getCurrnetUser().getId();
+        Item newItem = new Item(0, name, loc, desc, date, time, selectedImagePath, "Found", userId);
+
+        if (storage.DatabaseHandler.insertItem(newItem)) {
+            showAlert("Report saved successfully!", Alert.AlertType.INFORMATION);
+            clearFields();
+        } else {
+            showAlert("Failed to save report. Check console for details.", Alert.AlertType.ERROR);
+        }
+    } catch (NullPointerException e) {
+        showAlert("Session Error: User not logged in correctly.", Alert.AlertType.ERROR);
+    }
+}
     
     private void clearFields(){
         itemNameField.clear();
