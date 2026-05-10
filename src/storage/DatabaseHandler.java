@@ -40,7 +40,7 @@ public class DatabaseHandler {
                 + "phone TEXT"
                 + ");";
 
-        String itemTable = "CREATE TABLE IF NOT EXISTS items ("
+                String itemTable = "CREATE TABLE IF NOT EXISTS items ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "name TEXT NOT NULL,"
                 + "location TEXT,"
@@ -49,8 +49,8 @@ public class DatabaseHandler {
                 + "time TEXT,"
                 + "imagePath TEXT,"
                 + "status TEXT,"
-                + "userId INTEGER,"
-                + "userPhone TEXT"
+                + "userPhone TEXT,"  
+                + "userId INTEGER"
                 + ");";
 
         try (Connection conn = connect(); Statement stmt = conn.createStatement()) {
@@ -104,25 +104,23 @@ public class DatabaseHandler {
     // --- ITEM / REPORT METHODS ---
 
     public static boolean insertItem(Item item) {
-        String sql = "INSERT INTO items(name, location, description, date, time, imagePath, status, userId, userPhone) VALUES(?,?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO items(name, location, description, date, time, imagePath, status, userPhone, userId) VALUES(?,?,?,?,?,?,?,?,?)";
+
         try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getLocation());
             pstmt.setString(3, item.getDescription());
             pstmt.setString(4, item.getDate());
             pstmt.setString(5, item.getTime());
-
             pstmt.setString(6, (item.getImagePath() == null) ? "" : item.getImagePath());
-
             pstmt.setString(7, item.getStatus());
-            pstmt.setInt(8, item.getUserId());
-            pstmt.setString(9, item.getUserPhone()); // Added reporterPhone
+            pstmt.setString(8, item.getUserPhone()); 
+            pstmt.setInt(9, item.getUserId());       
 
             pstmt.executeUpdate();
             return true;
         } catch (SQLException e) {
             System.out.println("Detailed Database Error: " + e.getMessage());
-            e.printStackTrace(); 
             return false;
         }
     }
@@ -140,8 +138,8 @@ public class DatabaseHandler {
                     rs.getString("date"), 
                     rs.getString("time"), 
                     rs.getString("imagePath"), 
-                    rs.getString("status"),  
-                    rs.getString("reporterPhone"), // Fetched from DB
+                    rs.getString("status"),
+                    rs.getString("userPhone"), 
                     rs.getInt("userId")
                 ));
             }
@@ -169,7 +167,7 @@ public class DatabaseHandler {
                     rs.getString("time"), 
                     rs.getString("imagePath"), 
                     rs.getString("status"),
-                    rs.getString("reporterPhone"), // Fetched from DB
+                    rs.getString("userPhone"), // Fetched from DB
                     rs.getInt("userId")
                 ));
             }
