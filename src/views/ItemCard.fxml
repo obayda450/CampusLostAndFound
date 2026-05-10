@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -21,15 +22,36 @@
                <font>
                   <Font size="16.0" />
                </font>
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Images/LocatinoIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
             </Label>
             <Label fx:id="lblDate" text="Date">
                <font>
                   <Font size="16.0" />
-               </font></Label>
+               </font>
+               <graphic>
+                  <ImageView fitHeight="28.0" fitWidth="29.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Images/DateIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Label>
             <Label fx:id="lblPhoneNumber" text="PhoneNumber">
                <font>
                   <Font size="16.0" />
                </font>
+               <graphic>
+                  <ImageView fitHeight="25.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Images/phone_PNG48996.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
             </Label>
          </children>
          <padding>
