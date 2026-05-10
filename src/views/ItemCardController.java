@@ -44,7 +44,7 @@ public class ItemCardController implements Initializable {
         lblItemTitle.setText(item.getName());
         lblLocation.setText(item.getLocation());
         lblDate.setText(item.getDate());
-        lblPhoneNumber.setText();
+        lblPhoneNumber.setText(item.getUserPhone());
         
         if(item.getImagePath() != null && !item.getImagePath().isEmpty()){
             itemImage.setImage(new Image(item.getImagePath()));
