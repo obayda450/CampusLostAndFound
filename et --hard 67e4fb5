@@ -1,0 +1,38 @@
+[33m56659ea[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m amanah_data new coloumn for items
+[33m67e4fb5[m Simple edits for images paths
+[33m89d0ac6[m Adding Icon in the itemCard
+[33m762838c[m Debugging DB
+[33m51c8e6f[m Adding user phone number in itemCard
+[33m9ea2681[m Adding phone number attributes for Item class
+[33m964cda2[m the data base commit
+[33m2abb99c[m simple edits for login screen
+[33mf9e2bc0[m Finished all the buttons (95%) database remain
+[33ma045d47[m adding automatically increment user id
+[33m6bff43a[m Delete report class and edit item class
+[33ma81f093[m change the start to login instead of dashboard
+[33ma28bdfa[m تعديلات
+[33m7ed2ab0[m layout edits
+[33m6cba7dd[m Dashboard buttons works now
+[33m062aa40[m Merge origin/master
+[33mc9ac52c[m Create and handle log out button
+[33mfe46b6b[m SignUpController finished and some methods
+[33mcace608[m the data base commit
+[33md1e172f[m SignUpController done (I  think)
+[33m7166eab[m Create method for signup controller for handle sign up also edit a few things in user class
+[33m5997650[m Just change the controllers classes to its own package
+[33m8cce9d1[m تم انشاء صفحه تسجيل مستخدم تعديل صفحه الدخول ربط صفحه التسجيل بصفحه الدخول اجبار البرنامج على تكبير الشاشه عند التشغيل (تم التعديل داخل ال MAIN) وضع اسم للشاشه باسم نظام الامانه
+[33m322999d[m تعديل صفحه login
+[33m1212558[m User class created
+[33mf5ffc1d[m MyReports تم انشاء
+[33mac7144c[m تعديلات بسيطه
+[33meaab459[m ٍُEdit dighin of NewReport
+[33mb5d556f[m NewReport page crated + add pic +add style.css for disgin
+[33md435124[m Dashboard created
+[33m5b17239[m Item class created for lost item
+[33mf55493c[m Item card fxml file created
+[33mf562e76[m Created method listener for button login
+[33m0947e42[m Remove wrong file
+[33m10724d9[m Initial files
+[33md06945a[m Removed test file
+[33m3831dc4[m Added Hello World file
+[33mde3c016[m Initial Project Structure

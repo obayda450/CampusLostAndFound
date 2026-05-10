@@ -38,7 +38,7 @@
 
          <children>
 
-            <GridPane alignment="CENTER" hgap="40" maxHeight="0.0" maxWidth="1200.0" vgap="20" StackPane.alignment="CENTER">
+            <GridPane alignment="CENTER" hgap="40" maxHeight="588.0" maxWidth="1200.0" prefHeight="588.0" prefWidth="1163.0" vgap="20" StackPane.alignment="CENTER">
 
                <!-- الأعمدة -->
                <columnConstraints>
@@ -58,7 +58,7 @@
                   <!-- العنوان -->
                   <HBox alignment="CENTER" GridPane.columnSpan="2">
                      <children>
-                        <Label style="-fx-text-fill: #002d56; -fx-font-size: 24px; -fx-font-weight: bold;" text="CREATE A NEW LOST ITEM REPORT" HBox.hgrow="ALWAYS">
+                        <Label prefHeight="82.0" prefWidth="400.0" style="-fx-text-fill: #002d56; -fx-font-size: 24px; -fx-font-weight: bold;" text="CREATE A NEW LOST ITEM REPORT" HBox.hgrow="ALWAYS">
                            <font>
                               <Font size="24" />
                            </font>
@@ -69,9 +69,6 @@
                   <!-- العمود اليسار -->
                   <VBox spacing="10" GridPane.rowIndex="1" VBox.vgrow="ALWAYS">
                      <children>
-
-                        <Label text="ITEM CATEGORY" />
-                        <TextField fx:id="itemCategory" maxWidth="Infinity" promptText="Item Category" />
 
                         <Label text="ITEM NAME" />
                         <TextField fx:id="itemNameField" maxWidth="Infinity" promptText="Item Name" />
