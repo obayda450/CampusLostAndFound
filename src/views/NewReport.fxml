@@ -27,7 +27,7 @@
          <children>
             <ImageView fitWidth="650.0" opacity="0.05" preserveRatio="true">
                <image>
-                  <Image url="@Images/شعار.png" />
+                  <Image url="@Images/AmanahIcon.png" />
                </image>
             </ImageView>
          </children>

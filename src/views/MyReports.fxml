@@ -14,7 +14,7 @@
    <children>
       <ImageView fx:id="backgroundImage" fitHeight="649.0" fitWidth="612.0" layoutX="183.0" layoutY="95.0" opacity="0.1" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@Images/شعار.png" />
+            <Image url="@Images/AmanahIcon.png" />
          </image>
       </ImageView>
 
