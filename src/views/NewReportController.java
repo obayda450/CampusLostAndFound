@@ -22,6 +22,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import models.Item;
+import models.User;
 import models.UserSession;
 
 /**
@@ -106,8 +107,10 @@ private void handleSubmitReport(ActionEvent event) {
 
     // 3. Create Item and Save
     try {
-        int userId = models.UserSession.getInstance().getCurrnetUser().getId();
-        Item newItem = new Item(0, name, loc, desc, date, time, selectedImagePath, "Found", userId);
+        User currentUser = models.UserSession.getInstance().getCurrnetUser();
+        
+        int newID = Item.itemList.size() + 1;
+        Item newItem = new Item(newID, name, loc, desc, date, time, selectedImagePath, "Found", currentUser.getPhoneNumber(), currentUser.getId());
 
         if (storage.DatabaseHandler.insertItem(newItem)) {
             showAlert("Report saved successfully!", Alert.AlertType.INFORMATION);

@@ -26,6 +26,11 @@
                <font>
                   <Font size="16.0" />
                </font></Label>
+            <Label fx:id="lblPhoneNumber" text="PhoneNumber">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
          </children>
          <padding>
             <Insets left="5.0" />

@@ -15,10 +15,11 @@ public class Item {
     private String time;
     private String imagePath;
     private String status;
+    private String userPhone;
     private int userId;
     public static ObservableList<Item> itemList = FXCollections.observableArrayList();
 
-    public Item(int id, String name, String location, String description, String date, String time, String imagePath, String status, int userId) {
+    public Item(int id, String name, String location, String description, String date, String time, String imagePath, String status, String userPhone, int userId) {
         this.id = id;
         this.name = name;
         this.location = location;
@@ -27,7 +28,16 @@ public class Item {
         this.time = time;
         this.imagePath = imagePath;
         this.status = status;
+        this.userPhone = userPhone;
         this.userId = userId;
+    }
+
+    public String getUserPhone() {
+        return userPhone;
+    }
+
+    public void setUserPhone(String userPhone) {
+        this.userPhone = userPhone;
     }
 
     public int getId() {

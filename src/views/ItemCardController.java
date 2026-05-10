@@ -6,6 +6,7 @@ package views;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.prefs.Preferences;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -28,6 +29,8 @@ public class ItemCardController implements Initializable {
     private Label lblLocation;
     @FXML
     private Label lblDate;
+    @FXML
+    private Label lblPhoneNumber;
 
     /**
      * Initializes the controller class.
@@ -41,6 +44,7 @@ public class ItemCardController implements Initializable {
         lblItemTitle.setText(item.getName());
         lblLocation.setText(item.getLocation());
         lblDate.setText(item.getDate());
+        lblPhoneNumber.setText();
         
         if(item.getImagePath() != null && !item.getImagePath().isEmpty()){
             itemImage.setImage(new Image(item.getImagePath()));
